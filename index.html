@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthsarry Level ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Press Start 2P', cursive;
+  overflow: hidden;
+  background: #5a0f1b;
+  color: white;
+  text-align: center;
+}
+
+/* GAME BACKGROUND */
+.game-world {
+  position: relative;
+  height: 100vh;
+  background: linear-gradient(#7a1c2c 60%, #ffffff 60%);
+  overflow: hidden;
+}
+
+/* Moving clouds */
+.cloud {
+  position: absolute;
+  top: 50px;
+  font-size: 40px;
+  animation: moveCloud 20s linear infinite;
+}
+
+@keyframes moveCloud {
+  from { left: -200px; }
+  to { left: 100%; }
+}
+
+/* Bricks */
+.brick {
+  position: absolute;
+  top: 200px;
+  font-size: 30px;
+}
+
+/* Character */
+.character {
+  position: absolute;
+  bottom: 40%;
+  left: 20px;
+  font-size: 40px;
+}
+
+/* Screens */
+.screen { display: none; padding-top: 100px; }
+.active { display: block; }
+
+input {
+  padding: 10px;
+  margin-top: 20px;
+  border: 3px solid white;
+}
+
+button {
+  font-family: 'Press Start 2P', cursive;
+  padding: 10px 15px;
+  margin: 10px;
+  background: white;
+  color: #7a1c2c;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover { background: #f2f2f2; }
+
+/* Heart zoom */
+.pixel-heart {
+  font-size: 80px;
+  animation: zoomHeart 3s forwards;
+}
+
+@keyframes zoomHeart {
+  from { transform: scale(1); }
+  to { transform: scale(3); }
+}
+
+/* Fireworks */
+.fireworks {
+  font-size: 50px;
+  animation: explode 2s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(2); }
+  100% { opacity: 0; transform: scale(3); }
+}
+
+.message-box {
+  background: white;
+  color: #7a1c2c;
+  padding: 20px;
+  margin: 20px;
+}
+
+@media(max-width:600px){
+  h1{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+<div class="game-world">
+
+<!-- Moving Background Elements -->
+<div class="cloud">☁️</div>
+<div class="cloud" style="top:100px; animation-delay:10s;">☁️</div>
+<div class="brick" style="left:40%;">🧱</div>
+<div class="brick" style="left:60%;">🧱</div>
+<div class="character">🕹️</div>
+
+<!-- LOGIN SCREEN -->
+<div id="login" class="screen active">
+  <h1>ENTER PASSWORD</h1>
+  <input type="password" id="password">
+  <br>
+  <button onclick="checkPassword()">Login</button>
+  <button onclick="showClue()">Clue</button>
+  <p id="clue"></p>
+</div>
+
+<!-- HEART SCREEN -->
+<div id="heartScreen" class="screen">
+  <div class="pixel-heart">❤️</div>
+</div>
+
+<!-- FIREWORKS SCREEN -->
+<div id="fireworksScreen" class="screen">
+  <div class="fireworks">🎆 🎇 🎆</div>
+</div>
+
+<!-- GREETING -->
+<div id="greetingScreen" class="screen">
+  <h1>Happy Monthsarry, Love!</h1>
+  <div class="message-box">
+    Every month with you feels like unlocking a new level.
+    You’re my favorite player two, my forever teammate,
+    and the best part of my life’s adventure. ❤️
+  </div>
+  <button onclick="logout()">Log Out</button>
+</div>
+
+</div>
+
+<!-- Coin Sound -->
+<audio id="coinSound" src="https://www.myinstants.com/media/sounds/super-mario-coin.mp3"></audio>
+
+<script>
+function checkPassword(){
+  const pass = document.getElementById("password").value;
+  if(pass === "love"){
+    document.getElementById("coinSound").play();
+    switchScreen("login","heartScreen");
+
+    setTimeout(()=>{
+      switchScreen("heartScreen","fireworksScreen");
+    },3000);
+
+    setTimeout(()=>{
+      switchScreen("fireworksScreen","greetingScreen");
+    },5000);
+
+  } else {
+    alert("Wrong password!");
+  }
+}
+
+function showClue(){
+  document.getElementById("clue").innerText =
+  "Clue: It's what we feel ❤️";
+}
+
+function switchScreen(hide,show){
+  document.getElementById(hide).classList.remove("active");
+  document.getElementById(show).classList.add("active");
+}
+
+function logout(){
+  switchScreen("greetingScreen","login");
+}
+</script>
+
+</body>
+</html>
